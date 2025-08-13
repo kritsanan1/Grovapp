@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components; 
+@tailwind utilities;
+
+:root {
+  --background: hsl(248, 50%, 98%);
+  --foreground: hsl(218, 35%, 17%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(218, 35%, 17%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(218, 35%, 17%);
+  --primary: hsl(224, 76%, 40%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(218, 35%, 17%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(210, 14%, 93%);
+  --muted-foreground: hsl(218, 35%, 17%);
+  --accent: hsl(211, 52%, 93%);
+  --accent-foreground: hsl(224, 76%, 40%);
+  --destructive: hsl(356, 90%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 20%, 91%);
+  --input: hsl(200, 23%, 97%);
+  --ring: hsl(224, 88%, 53%);
+  
+  /* Government color scheme */
+  --gov-blue: hsl(224, 76%, 40%);
+  --gov-blue-light: hsl(224, 83%, 56%);
+  --gov-blue-dark: hsl(224, 84%, 37%);
+  --gov-green: hsl(159, 93%, 20%);
+  --gov-green-light: hsl(159, 72%, 56%);
+  --gov-bg: hsl(248, 50%, 98%);
+  --gov-text: hsl(218, 35%, 17%);
+  --gov-accent: hsl(356, 90%, 54%);
+  --gov-success: hsl(159, 84%, 35%);
+  --gov-gray-100: hsl(210, 20%, 95%);
+  --gov-gray-200: hsl(214, 20%, 91%);
+  --gov-gray-300: hsl(213, 18%, 82%);
+  --gov-gray-600: hsl(213, 9%, 42%);
+  --gov-gray-800: hsl(217, 19%, 22%);
+  
+  /* Thai typography */
+  --font-sarabun: 'Sarabun', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-sans: 'Sarabun', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00), 0px 1px 2px -1px hsl(224, 88%, 53% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00), 0px 1px 2px -1px hsl(224, 88%, 53% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00), 0px 2px 4px -1px hsl(224, 88%, 53% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00), 0px 4px 6px -1px hsl(224, 88%, 53% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00), 0px 8px 10px -1px hsl(224, 88%, 53% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(224, 88%, 53% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(200, 7%, 91%);
+  --card: hsl(228, 10%, 10%);
+  --card-foreground: hsl(0, 0%, 85%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(200, 7%, 91%);
+  --primary: hsl(224, 87%, 53%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(195, 15%, 95%);
+  --secondary-foreground: hsl(218, 35%, 17%);
+  --muted: hsl(0, 0%, 9%);
+  --muted-foreground: hsl(210, 3%, 46%);
+  --accent: hsl(206, 70%, 8%);
+  --accent-foreground: hsl(224, 87%, 53%);
+  --destructive: hsl(356, 90%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 5%, 15%);
+  --input: hsl(208, 28%, 18%);
+  --ring: hsl(224, 88%, 53%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sarabun);
+  }
+  
+  .en-text {
+    font-family: var(--font-inter);
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--gov-gray-100));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--gov-blue));
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .gov-button {
+    @apply min-h-12 px-6 py-3 rounded-lg font-medium transition-colors;
+  }
+  
+  .gov-button-primary {
+    @apply gov-button bg-[hsl(var(--gov-blue))] text-white hover:bg-[hsl(var(--gov-blue-dark))];
+  }
+  
+  .gov-button-secondary {
+    @apply gov-button border border-[hsl(var(--gov-gray-300))] text-[hsl(var(--gov-gray-800))] hover:bg-[hsl(var(--gov-gray-100))];
+  }
+  
+  .gov-button-success {
+    @apply gov-button bg-[hsl(var(--gov-success))] text-white hover:bg-[hsl(var(--gov-green))];
+  }
+  
+  .gov-card {
+    @apply bg-white rounded-xl shadow-sm border border-[hsl(var(--gov-gray-200))] p-6;
+  }
+  
+  .gov-input {
+    @apply w-full p-3 border border-[hsl(var(--gov-gray-300))] rounded-lg focus:ring-2 focus:ring-[hsl(var(--gov-blue))] focus:border-[hsl(var(--gov-blue))] transition-colors min-h-12;
+  }
+  
+  .platform-card {
+    @apply flex items-center justify-center p-4 border-2 rounded-xl transition-all min-h-16 cursor-pointer;
+  }
+  
+  .platform-card-facebook {
+    @apply platform-card border-[hsl(var(--gov-blue))] bg-[hsl(var(--gov-blue))]/5 hover:border-[hsl(var(--gov-blue-dark))];
+  }
+  
+  .platform-card-line {
+    @apply platform-card border-[hsl(var(--gov-green))] bg-[hsl(var(--gov-green))]/5 hover:border-[hsl(var(--gov-green))];
+  }
+  
+  .suggestion-card {
+    @apply p-3 rounded-lg border cursor-pointer transition-colors;
+  }
+  
+  .suggestion-card-blue {
+    @apply suggestion-card bg-[hsl(var(--gov-blue))]/5 border-[hsl(var(--gov-blue))]/20 hover:bg-[hsl(var(--gov-blue))]/10;
+  }
+  
+  .suggestion-card-green {
+    @apply suggestion-card bg-[hsl(var(--gov-green))]/5 border-[hsl(var(--gov-green))]/20 hover:bg-[hsl(var(--gov-green))]/10;
+  }
+  
+  .suggestion-card-success {
+    @apply suggestion-card bg-[hsl(var(--gov-success))]/5 border-[hsl(var(--gov-success))]/20 hover:bg-[hsl(var(--gov-success))]/10;
+  }
+}
