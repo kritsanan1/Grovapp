@@ -2,7 +2,16 @@
 
 ## Overview
 
-CSM Smart Connect is a social media management platform specifically designed for Thai local government organizations (อปท.). The application enables government agencies to create, manage, and publish social media posts across multiple platforms (Facebook and LINE) with AI-powered content suggestions and a comprehensive template library. Built with a modern full-stack architecture, it features a React frontend with Tailwind CSS and shadcn/ui components, an Express.js backend, PostgreSQL database with Drizzle ORM, and integrations with Google Gemini AI and Ayrshare for social media publishing.
+CSM Smart Connect is a comprehensive social media management platform specifically designed for Thai local government organizations (อปท.). The application enables government agencies to create, manage, and publish social media posts across multiple platforms (Facebook and LINE) with AI-powered content suggestions, comprehensive template library, and a robust approval workflow system. Built with a modern full-stack architecture, it features a React frontend with Tailwind CSS and shadcn/ui components, an Express.js backend, in-memory storage for rapid development, and integrations with Google Gemini AI and Ayrshare for social media publishing.
+
+## Recent Changes (January 2025)
+
+✓ **Complete Approval Workflow System** - Implemented comprehensive approval process with multi-channel communication (LINE, phone, meeting, email)
+✓ **Government Services Integration** - Added dedicated interface for creating service announcements with predefined templates  
+✓ **Role-Based Access Control** - Different UI and permissions for staff, supervisors, and managers
+✓ **Approval Dashboard** - Real-time approval management interface for supervisors
+✓ **Multi-Channel Approval** - Support for LINE, phone, meeting, and email approval workflows
+✓ **Test Panel** - Development testing interface for approval workflows
 
 ## User Preferences
 
@@ -24,6 +33,18 @@ The current implementation includes user management structures in the database s
 
 ### Content Management System
 The platform includes a template library system with pre-defined post templates categorized by government service types (water services, tax notices, general announcements, emergency alerts, community events, and public health). Templates include usage tracking and can be dynamically applied to new posts.
+
+### Government Services Integration
+A dedicated government services interface provides predefined service announcements for common municipal services including water utility maintenance, tax collection, health services, and emergency alerts. The system automatically generates appropriate content with urgency levels, affected areas, contact information, and relevant hashtags for Thai local government communications.
+
+### Approval Workflow System  
+Comprehensive approval process supporting multiple communication channels:
+- **LINE Integration** - Direct messaging to supervisors with approval links
+- **Phone Approval** - Traditional phone-based approval with reference codes
+- **Meeting Approval** - In-person meeting approval tracking
+- **Email Approval** - Email-based approval with content preview
+- **Role-Based Access** - Different interfaces for staff, supervisors, and managers
+- **Real-time Dashboard** - Live approval queue management for supervisors
 
 ### AI Integration
 The system integrates with Google Gemini AI to provide intelligent content suggestions. The AI service analyzes post content and category context to generate three types of suggestions: content improvements, hashtag recommendations, and structural enhancements. All suggestions are tailored for Thai government communications standards.

@@ -4,6 +4,8 @@ import PostForm from "@/components/post-form";
 import AiSuggestions from "@/components/ai-suggestions";
 import TemplateLibrary from "@/components/template-library";
 import ApprovalDashboard from "@/components/approval-dashboard";
+import ApprovalTestPanel from "@/components/approval-test-panel";
+import GovernmentServices from "@/components/government-services";
 import MobileNav from "@/components/mobile-nav";
 import { Bell, User, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -69,6 +71,11 @@ export default function Dashboard() {
         {/* Dashboard Stats */}
         <StatsGrid userId={currentUser.id} />
 
+        {/* Test Panel for Development */}
+        <div className="mb-8">
+          <ApprovalTestPanel userId={currentUser.id} />
+        </div>
+
         {/* Approval Dashboard - Only for supervisors/managers */}
         {(currentUser.role === 'supervisor' || currentUser.role === 'manager') && (
           <div className="mb-8">
@@ -93,6 +100,14 @@ export default function Dashboard() {
 
           {/* AI Suggestions and Templates Sidebar */}
           <div className="space-y-6">
+            <GovernmentServices
+              userId={currentUser.id}
+              onCreatePost={(content, category) => {
+                setPostContent(content);
+                setSelectedCategory(category);
+              }}
+            />
+            
             <AiSuggestions
               content={postContent}
               category={selectedCategory}

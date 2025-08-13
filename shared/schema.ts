@@ -84,11 +84,9 @@ export const insertPostSchema = createInsertSchema(posts).pick({
   approvalChannel: true,
 });
 
-export const approvalRequestSchema = createInsertSchema(posts).pick({
-  approvalChannel: true,
-  approvalNotes: true,
-}).extend({
-  postId: z.string(),
+export const approvalRequestSchema = z.object({
+  approvalChannel: z.string(),
+  approvalNotes: z.string().optional(),
   approverId: z.string().optional(),
 });
 
